@@ -2708,6 +2708,24 @@ time. A model encountering a query in a domain with documented expert
 disagreement retrieves the relevant RAO and conditions its response on
 the disagreement structure directly. No training-time integration
 required.</p>
+<p><strong>Alignment training and safety post-training.</strong>
+Alignment training is a domain where the format problem this paper
+describes applies directly. Ethical dilemmas, principled reasoning about
+AI behaviour, and the resolution of value-laden trade-offs admit
+multiple defensible positions rather than a single ground truth. Current
+preference-ranking annotation collapses the reasoning structure
+underlying those positions into point estimates. Two annotators may both
+rank Response A above Response B for entirely different principled
+reasons, one weighing consequentialist analysis and another weighing a
+deontological commitment, and the current annotation format treats their
+agreement as identical signal. The RAO’s per-annotator reasoning and
+disagreement-type metadata preserve the structure that produces the
+ranking, not only the ranking itself. The same SFT pathways developed in
+§3.2 apply directly. The distribution variant exposes the model to
+multiple principled reasoning paths through the same prompt. The
+synthesised variant constructs demonstration responses that name the
+reasoning axes in tension. The §9.9 prediction targets the volume regime
+relevant to this application.</p>
 <h3 id="the-synthetic-data-strategy">§4.2 The Synthetic Data
 Strategy</h3>
 <p>Labs are moving toward RLAIF, constitutional AI, and synthetic data
@@ -5382,6 +5400,33 @@ reflecting that contested expert judgment is a harder behavioural target
 than illogical-request rejection. The capability-preservation component
 is direct: Chen et al.’s fine-tuned models showed no degradation across
 ten benchmarks, and the RAO-SFT regime uses similar volumes.</p>
+<p><strong>Supporting empirical evidence (published 8 May 2026, after
+this paper’s primary completion).</strong> Kutasov, Jermyn, and
+colleagues at Anthropic (“Teaching Claude Why,” Alignment Science blog,
+8 May 2026) report results from safety post-training experiments that
+bear on this prediction’s mechanism. Three findings are relevant. First,
+training Claude to advise users about ethical dilemmas, on a small
+dataset of chat transcripts containing reasoning rather than
+demonstrations of correct action, reduced agentic misalignment rates to
+zero in their evaluation, with the effect generalising despite the
+training-evaluation distribution gap. Second, training on explanatory
+documents about Claude’s constitution and on fictional stories about AIs
+behaving admirably (LLM-generated, pre-training-style documents
+containing reasoning structure rather than demonstration data) improved
+alignment, and the improvement persisted through subsequent RL
+post-training. Third, direct training on the evaluation distribution
+itself suppressed measured misalignment without reducing it in general,
+which is the same failure mode the out-of-distribution generalisation
+clause in this prediction is designed to distinguish from genuine
+calibration. Their summary lesson, “teaching the principles underlying
+aligned behavior can be more effective than training on demonstrations
+of aligned behavior alone,” is the same mechanism the prediction targets
+in a different application domain. The Anthropic experiments measure
+alignment-training generalisation rather than contested-judgment
+calibration, so the result is corroborating evidence for the
+prediction’s mechanism rather than a direct test of its specific
+operationalisation. A direct test still requires the contested-judgment
+SFT pilot the prediction proposes.</p>
 <p><strong>Falsifier:</strong> Three distinguishable failure patterns.
 First, if 200–500 RAO demonstrations produce negligible calibration
 improvement on in-domain contested items, the prediction fails at its
@@ -6287,6 +6332,10 @@ Press.</p>
 Training and evaluating with human label variation: An empirical study.
 <em>Computational Linguistics</em>, 1–27. DOI: 10.1162/COLI.a.578.
 arXiv:2502.01891.</p>
+<p>Kutasov, J., Jermyn, A., Steen, J., Le, M., Bowman, S. R., Marks, S.,
+Leike, J., Askell, A., Olah, C., Hubinger, E., &amp; Price, S. (2026).
+Teaching Claude why. <em>Anthropic Alignment Science blog</em>, May 8,
+2026. https://alignment.anthropic.com/2026/teaching-claude-why/</p>
 <p>Lee, H., Phatale, S., Mansoor, H., Mesnard, T., Ferret, J., Lu, K.,
 Bishop, C., Hall, E., Carbune, V., Rastogi, A., &amp; Prakash, S.
 (2023). RLAIF vs. RLHF: Scaling reinforcement learning from human
