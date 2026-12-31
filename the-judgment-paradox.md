@@ -7,7 +7,7 @@ ORCID: 0009-0003-1095-5855
 
 **April 2026**
 
-**Series:** Paper 2 of 3 in *The Training Landscape*
+**Series:** Paper 2 of 5 in *The Training Landscape*
 
 **Licence:** CC BY 4.0
 
